@@ -234,8 +234,10 @@ class ScheduleViewModel @Inject constructor(private val deviceApiFactory: Device
     /** Finds or creates the preset the schedule should apply. */
     private suspend fun presetFor(api: DeviceApi, action: ScheduleAction): Int? = when (action) {
         is ScheduleAction.Preset -> action.id
+
         // WLED stops a running playlist whenever a schedule fires, so "Turn on" starts the chosen one again.
         ScheduleAction.TurnOn -> state.chosenPlaylistId ?: ensurePreset(api, SchedulePresets.ON_NAME, on = true)
+
         ScheduleAction.TurnOff -> ensurePreset(api, SchedulePresets.OFF_NAME, on = false)
     }
 
