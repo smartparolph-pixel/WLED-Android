@@ -401,4 +401,16 @@
     <string name="lantern_status_days_hours">%1$d 天 %2$d 小时</string>
     <string name="preset_pack_selected">已选择</string>
     <string name="schedule_turn_on_playlist">播放 %1$s</string>
+    <string name="home_wifi_title">家庭 WiFi</string>
+    <string name="home_wifi_several">此 Parol 最多可记住 3 个家庭 WiFi，并会自动连接范围内的那个。</string>
+    <string name="home_wifi_single">此 Parol 只记住一个家庭 WiFi，新的会替换它。</string>
+    <string name="home_wifi_remembers">已记住：%1$s</string>
+    <string name="home_wifi_none">尚未保存家庭 WiFi。</string>
+    <string name="home_wifi_replace">3 个位置都已占用。请选择要替换的 WiFi：</string>
+    <string name="home_wifi_error_replace">请选择要替换的 WiFi。</string>
+    <string name="home_wifi_save">保存</string>
+    <string name="home_wifi_saved">已保存。当 Parol 找不到它的 WiFi 时，会自动连接“%1$s”。</string>
+    <string name="home_wifi_restarting">已保存。Parol 正在重启以连接“%1$s”。请也将此手机连接到“%1$s”；大约一分钟后 Parol 会出现在列表中。</string>
+    <string name="home_wifi_direct_hint">搬到了新地方？将 Parol 连接到那里的 WiFi。</string>
+    <string name="home_wifi_direct_action">连接到新的 WiFi</string>
 </resources>

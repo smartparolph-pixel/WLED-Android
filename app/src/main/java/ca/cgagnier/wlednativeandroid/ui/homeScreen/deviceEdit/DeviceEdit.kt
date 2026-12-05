@@ -69,6 +69,7 @@ import ca.cgagnier.wlednativeandroid.service.websocket.DeviceWithState
 import ca.cgagnier.wlednativeandroid.service.websocket.WebsocketStatus
 import ca.cgagnier.wlednativeandroid.ui.components.DeviceVisibleSwitch
 import ca.cgagnier.wlednativeandroid.ui.components.deviceName
+import ca.cgagnier.wlednativeandroid.ui.homeScreen.homewifi.HomeWifiDialog
 import ca.cgagnier.wlednativeandroid.ui.homeScreen.lanternwifi.LanternWifiDialog
 import ca.cgagnier.wlednativeandroid.ui.homeScreen.presets.PresetPackDialog
 import ca.cgagnier.wlednativeandroid.ui.homeScreen.timezone.DeviceTimezoneDialog
@@ -171,6 +172,7 @@ fun DeviceEditContent(
     var showTimezoneDialog by remember { mutableStateOf(false) }
     var showPresetPackDialog by remember { mutableStateOf(false) }
     var showLanternWifiDialog by remember { mutableStateOf(false) }
+    var showHomeWifiDialog by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -196,7 +198,11 @@ fun DeviceEditContent(
                     .verticalScroll(rememberScrollState())
                     .padding(12.dp),
             ) {
-                LanternStatusCard(device = device, presetNames = uiState.presetNames)
+                LanternStatusCard(
+                    device = device,
+                    presetNames = uiState.presetNames,
+                    onConnectNewWifi = { showHomeWifiDialog = true },
+                )
                 OutlinedTextField(
                     value = device.device.address,
                     enabled = false,
@@ -229,6 +235,14 @@ fun DeviceEditContent(
                         .padding(top = 12.dp),
                 ) {
                     Text(stringResource(R.string.timezone_button))
+                }
+                OutlinedButton(
+                    onClick = { showHomeWifiDialog = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp),
+                ) {
+                    Text(stringResource(R.string.home_wifi_title))
                 }
                 OutlinedButton(
                     onClick = { showLanternWifiDialog = true },
@@ -264,6 +278,13 @@ fun DeviceEditContent(
     }
     if (showLanternWifiDialog) {
         LanternWifiDialog(device = device.device, onDismiss = { showLanternWifiDialog = false })
+    }
+    if (showHomeWifiDialog) {
+        HomeWifiDialog(
+            device = device,
+            onDismiss = { showHomeWifiDialog = false },
+            viewModel = hiltViewModel(key = "homeWifi:${device.device.macAddress}"),
+        )
     }
     if (showPresetPackDialog) {
         PresetPackDialog(

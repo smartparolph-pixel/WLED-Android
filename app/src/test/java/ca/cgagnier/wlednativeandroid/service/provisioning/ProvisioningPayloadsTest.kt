@@ -15,6 +15,13 @@ class ProvisioningPayloadsTest {
     }
 
     @Test
+    fun wifiConfigJson_sendsTheWholeListWhenGiven() {
+        val ins = listOf(mapOf("ssid" to "Home"), mapOf("ssid" to "Beach", "psk" to "pw123456"))
+        val json = ProvisioningPayloads.wifiConfigJson("Beach", "pw123456", ins = ins)
+        assertEquals("""{"nw":{"ins":[{"ssid":"Home"},{"ssid":"Beach","psk":"pw123456"}]}}""", json)
+    }
+
+    @Test
     fun wifiConfigJson_addsTimezoneWhenGiven() {
         val json = ProvisioningPayloads.wifiConfigJson("Home", "secret123", WledTimezoneSetting(9, 0, exact = true))
         assertEquals(

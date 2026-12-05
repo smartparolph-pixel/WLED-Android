@@ -11,6 +11,9 @@ import androidx.lifecycle.viewModelScope
 import ca.cgagnier.wlednativeandroid.BuildConfig
 import ca.cgagnier.wlednativeandroid.R
 import ca.cgagnier.wlednativeandroid.model.Device
+import ca.cgagnier.wlednativeandroid.repository.DeviceRepository
+import ca.cgagnier.wlednativeandroid.service.lanternwifi.DirectChoice
+import ca.cgagnier.wlednativeandroid.service.lanternwifi.DirectChoices
 import ca.cgagnier.wlednativeandroid.service.lanternwifi.LanternWifiCredentials
 import ca.cgagnier.wlednativeandroid.service.lanternwifi.LanternWifiStore
 import ca.cgagnier.wlednativeandroid.service.presets.PackSetupResult
@@ -26,7 +29,10 @@ import ca.cgagnier.wlednativeandroid.service.provisioning.WledProvisioningServic
 import ca.cgagnier.wlednativeandroid.service.timezone.TimezoneCatalog
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.TimeZone
 import javax.inject.Inject
@@ -65,6 +71,8 @@ sealed interface ProvisionStep {
 data class ProvisionState(
     /** The lantern's name, saved on it so every phone shows the same name. */
     val deviceName: String = ProvisioningDefaults.DEVICE_NAME,
+    /** The user typed the name; otherwise a lantern set up before keeps its own. */
+    val nameEdited: Boolean = false,
     val homeSsid: String = "",
     val homePassword: String = "",
     /** Start of the device's setup network name. Factory-flashed products may use their own. */
@@ -88,11 +96,14 @@ data class HomeWifiState(
     @StringRes val problem: Int? = null,
 )
 
+private const val STOP_SHARING_MS = 5_000L
+
 @HiltViewModel
 class ProvisionViewModel @Inject constructor(
     private val provisioningService: WledProvisioningService,
     private val presetPackInstaller: PresetPackInstaller,
     lanternWifiStore: LanternWifiStore,
+    deviceRepository: DeviceRepository,
     private val wifiScanner: WifiScanner,
 ) : ViewModel() {
     /** The permissions to ask for before scanning for WiFi networks. */
@@ -167,13 +178,22 @@ class ProvisionViewModel @Inject constructor(
         state = state.copy(homeWifi = change(state.homeWifi))
     }
 
-    /** Lantern WiFis saved on this phone, offered as the setup network when setting a lantern up again. */
-    val savedLanternWifis: List<LanternWifiCredentials> = lanternWifiStore.all.value.values.sortedBy { it.ssid }
+    /**
+     * Lantern WiFis saved on this phone, offered as the setup network when setting a lantern up again, each
+     * with its lantern's name when this phone knows it.
+     */
+    val savedLanternWifis = combine(lanternWifiStore.all, deviceRepository.allDevices) { wifis, devices ->
+        DirectChoices.of(wifis, devices.associate { it.macAddress to it.customName.trim().ifBlank { it.originalName } })
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_SHARING_MS), initialValue = emptyList())
 
-    /** Sets the setup network to a lantern's own WiFi saved on this phone. */
-    fun useLanternWifi(credentials: LanternWifiCredentials) {
+    /** Sets the setup network to a lantern's own WiFi saved on this phone, and its name unless one was typed. */
+    fun useLanternWifi(choice: DirectChoice) {
         if (state.step is ProvisionStep.Form) {
-            state = state.copy(apSsidPrefix = credentials.ssid, apPassword = credentials.password)
+            state = state.copy(
+                apSsidPrefix = choice.wifi.ssid,
+                apPassword = choice.wifi.password,
+                deviceName = choice.lanternName?.takeUnless { state.nameEdited } ?: state.deviceName,
+            )
         }
     }
 
@@ -182,7 +202,7 @@ class ProvisionViewModel @Inject constructor(
     private var job: Job? = null
 
     fun setDeviceName(value: String) {
-        if (state.step is ProvisionStep.Form) state = state.copy(deviceName = value)
+        if (state.step is ProvisionStep.Form) state = state.copy(deviceName = value, nameEdited = true)
     }
 
     fun setSsid(value: String) {
@@ -214,6 +234,7 @@ class ProvisionViewModel @Inject constructor(
             apPassword = state.apPassword.ifEmpty { null },
             timezone = TimezoneCatalog.settingFor(TimeZone.getDefault().id, System.currentTimeMillis()),
             deviceName = state.deviceName.trim(),
+            keepExistingName = !state.nameEdited,
         )
         state = state.copy(step = ProvisionStep.Working(ProvisioningProgress.JoiningSetupNetwork))
         job = viewModelScope.launch {

@@ -44,6 +44,9 @@ object ProvisioningDefaults {
     /** Suggested name for a new lantern; the user can change it before setup starts. */
     const val DEVICE_NAME = "Living Room Parol"
 
+    /** The name WLED gives a lantern that was never named. */
+    const val WLED_DEFAULT_NAME = "WLED"
+
     /** WLED keeps 32 bytes of the device name (`id.name`). */
     const val DEVICE_NAME_MAX_BYTES = 32
 }
@@ -62,6 +65,11 @@ data class ProvisioningRequest(
     val deviceName: String? = null,
     /** Give the lantern its own WiFi name and random password (see LanternWifi) instead of WLED-AP / wled1234. */
     val secureLanternWifi: Boolean = true,
+    /**
+     * [deviceName] is only the suggested name: a lantern that already has a name of its own (set up before)
+     * keeps it.
+     */
+    val keepExistingName: Boolean = false,
 )
 
 /** Steps surfaced to the UI. */
@@ -92,9 +100,10 @@ object ProvisioningPayloads {
     /**
      * Body for `POST /json/cfg`.
      *
-     * Only `nw.ins[0]` is sent. WLED's deserializeConfig leaves every field that is absent from
-     * the JSON untouched, so unlike posting the whole /settings/wifi HTML form this cannot reset
-     * AP behaviour, static IP, mDNS name, etc. [timezone] adds `if.ntp`, which is equally partial.
+     * Only `nw.ins[0]` is sent, or [ins] when given (the lantern's whole list, see [HomeWifis]). WLED's
+     * deserializeConfig leaves every field that is absent from the JSON untouched, so unlike posting the
+     * whole /settings/wifi HTML form this cannot reset AP behaviour, static IP, mDNS name, etc. [timezone]
+     * adds `if.ntp`, which is equally partial.
      */
     @Suppress("LongParameterList") // One optional section of the config each.
     fun wifiConfigJson(
@@ -104,13 +113,10 @@ object ProvisioningPayloads {
         led: Map<String, Any>? = null,
         name: String? = null,
         ap: Map<String, Any>? = null,
+        ins: List<Map<String, Any>>? = null,
     ): String {
         val payload = mutableMapOf<String, Any>(
-            "nw" to mapOf(
-                "ins" to listOf(
-                    mapOf("ssid" to ssid, "psk" to password),
-                ),
-            ),
+            "nw" to mapOf("ins" to (ins ?: listOf(mapOf("ssid" to ssid, "psk" to password)))),
         )
         if (timezone != null) payload["if"] = mapOf("ntp" to TimezonePayloads.ntpConfig(timezone))
         if (led != null) payload["hw"] = mapOf("led" to led)

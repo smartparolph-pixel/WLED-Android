@@ -406,4 +406,16 @@
     <string name="lantern_status_days_hours">%1$d d %2$d h</string>
     <string name="preset_pack_selected">Selected</string>
     <string name="schedule_turn_on_playlist">Plays %1$s</string>
+    <string name="home_wifi_title">Home WiFi</string>
+    <string name="home_wifi_several">This Parol remembers up to 3 home WiFis and joins the one in range by itself.</string>
+    <string name="home_wifi_single">This Parol remembers one home WiFi. A new one replaces it.</string>
+    <string name="home_wifi_remembers">Remembers: %1$s</string>
+    <string name="home_wifi_none">No home WiFi saved yet.</string>
+    <string name="home_wifi_replace">All 3 places are used. Choose the WiFi to replace:</string>
+    <string name="home_wifi_error_replace">Choose the WiFi to replace.</string>
+    <string name="home_wifi_save">Save</string>
+    <string name="home_wifi_saved">Saved. When the Parol can\'t find its WiFi, it joins “%1$s” by itself.</string>
+    <string name="home_wifi_restarting">Saved. The Parol is restarting to join “%1$s”. Connect this phone to “%1$s” too; the Parol shows up in the list in about a minute.</string>
+    <string name="home_wifi_direct_hint">Moved to a new place? Connect the Parol to the WiFi there.</string>
+    <string name="home_wifi_direct_action">Connect to a new WiFi</string>
 </resources>

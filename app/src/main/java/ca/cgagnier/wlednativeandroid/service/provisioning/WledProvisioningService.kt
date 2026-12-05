@@ -83,7 +83,14 @@ class WledProvisioningService @Inject constructor(
 
             emit(ProvisioningProgress.SendingCredentials)
             lanternWifi = lanternWifiFor(request, deviceInfo)
-            postCredentials(http, request, powerLimit(http), lanternWifi)
+            val cfg = readConfig(http)
+            postCredentials(
+                http,
+                request.copy(deviceName = nameToSend(request, deviceInfo)),
+                cfg?.let { ProvisioningPayloads.powerLimitConfig(it) },
+                lanternWifi,
+                cfg?.let { homeWifiList(it, request, deviceInfo) },
+            )
 
             emit(ProvisioningProgress.RebootingDevice)
             delay(ProvisioningDefaults.CONFIG_WRITE_GRACE_MS)
@@ -198,26 +205,36 @@ class WledProvisioningService @Inject constructor(
     }
 
     /**
-     * The brightness limiter for the lanterns' power supply ([ProvisioningDefaults.POWER_LIMIT_MA]), sent
-     * with the WiFi credentials. Null if the device's LED setup could not be read: setup goes on without it.
+     * The lantern's settings, used for the brightness limiter ([ProvisioningDefaults.POWER_LIMIT_MA]) and its
+     * list of home WiFis. Null if they could not be read: setup goes on without either.
      */
-    private fun powerLimit(http: OkHttpClient): Map<String, Any>? = try {
+    private fun readConfig(http: OkHttpClient): Map<*, *>? = try {
         http.newCall(Request.Builder().url(apUrl("/json/cfg")).build()).execute().use { response ->
-            val cfg = if (response.isSuccessful) {
-                moshi.adapter(
-                    Map::class.java,
-                ).fromJson(response.body.string())
-            } else {
-                null
-            }
-            cfg?.let { ProvisioningPayloads.powerLimitConfig(it) }
+            if (response.isSuccessful) moshi.adapter(Map::class.java).fromJson(response.body.string()) else null
         }
     } catch (e: IOException) {
-        Log.w(TAG, "Could not read the LED setup; leaving the brightness limiter as it is", e)
+        Log.w(TAG, "Could not read the lantern's settings; leaving the brightness limiter as it is", e)
         null
     } catch (e: JsonDataException) {
-        Log.w(TAG, "Unexpected LED setup; leaving the brightness limiter as it is", e)
+        Log.w(TAG, "Unexpected lantern settings; leaving the brightness limiter as it is", e)
         null
+    }
+
+    /**
+     * The lantern's home WiFis with the new one added (see [HomeWifis]), so it still joins the WiFis it knew
+     * when it is taken back there. With all places taken, the last one is replaced.
+     */
+    private fun homeWifiList(cfg: Map<*, *>, request: ProvisioningRequest, info: Info): List<Map<String, Any>> {
+        val several = HomeWifis.supportsSeveral(info.version)
+        val slot = HomeWifis.slotFor(cfg, request.homeSsid, several) ?: HomeWifiSlot.Add(HomeWifis.MAX - 1)
+        return HomeWifis.ins(cfg, slot.index, request.homeSsid, request.homePassword, several)
+    }
+
+    /** A lantern set up before keeps its name unless the user typed a new one. */
+    private fun nameToSend(request: ProvisioningRequest, info: Info): String? {
+        val current = info.name.trim()
+        val named = current.isNotEmpty() && current != ProvisioningDefaults.WLED_DEFAULT_NAME
+        return if (request.keepExistingName && named) null else request.deviceName
     }
 
     /**
@@ -237,6 +254,7 @@ class WledProvisioningService @Inject constructor(
         request: ProvisioningRequest,
         led: Map<String, Any>?,
         lanternWifi: LanternWifiCredentials?,
+        homeWifis: List<Map<String, Any>>?,
     ) {
         val body = ProvisioningPayloads.wifiConfigJson(
             request.homeSsid,
@@ -245,6 +263,7 @@ class WledProvisioningService @Inject constructor(
             led,
             request.deviceName,
             lanternWifi?.let(LanternWifi::apConfig),
+            homeWifis,
         )
         val call = Request.Builder()
             .url(apUrl("/json/cfg"))

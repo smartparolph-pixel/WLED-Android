@@ -403,4 +403,16 @@
     <string name="lantern_status_days_hours">%1$d j %2$d h</string>
     <string name="preset_pack_selected">Sélectionnée</string>
     <string name="schedule_turn_on_playlist">Lance %1$s</string>
+    <string name="home_wifi_title">Wi-Fi de la maison</string>
+    <string name="home_wifi_several">Ce Parol retient jusqu\'à 3 Wi-Fi de la maison et se connecte tout seul à celui qui est à portée.</string>
+    <string name="home_wifi_single">Ce Parol retient un seul Wi-Fi de la maison. Un nouveau le remplace.</string>
+    <string name="home_wifi_remembers">Retenus : %1$s</string>
+    <string name="home_wifi_none">Aucun Wi-Fi de la maison enregistré.</string>
+    <string name="home_wifi_replace">Les 3 places sont prises. Choisissez le Wi-Fi à remplacer :</string>
+    <string name="home_wifi_error_replace">Choisissez le Wi-Fi à remplacer.</string>
+    <string name="home_wifi_save">Enregistrer</string>
+    <string name="home_wifi_saved">Enregistré. Quand le Parol ne trouve pas son Wi-Fi, il se connecte tout seul à « %1$s ».</string>
+    <string name="home_wifi_restarting">Enregistré. Le Parol redémarre pour se connecter à « %1$s ». Connectez aussi ce téléphone à « %1$s » ; le Parol apparaît dans la liste dans une minute environ.</string>
+    <string name="home_wifi_direct_hint">Déplacé dans un nouvel endroit ? Connectez le Parol au Wi-Fi de cet endroit.</string>
+    <string name="home_wifi_direct_action">Connecter à un nouveau Wi-Fi</string>
 </resources>

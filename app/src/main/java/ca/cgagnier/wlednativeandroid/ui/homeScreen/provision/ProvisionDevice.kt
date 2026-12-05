@@ -37,6 +37,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ca.cgagnier.wlednativeandroid.R
 import ca.cgagnier.wlednativeandroid.service.provisioning.ProvisioningProgress
 import ca.cgagnier.wlednativeandroid.ui.components.deviceName
@@ -207,14 +208,21 @@ private fun SetupNetworkFields(
 /** Setting a lantern up again (e.g. a new router): its own WiFi, saved on this phone, is one tap away. */
 @Composable
 private fun SavedLanternWifis(viewModel: ProvisionViewModel) {
-    val saved = viewModel.savedLanternWifis
+    val saved by viewModel.savedLanternWifis.collectAsStateWithLifecycle()
     if (saved.isEmpty()) return
     Text(
         text = stringResource(R.string.lantern_wifi_setup_again),
         style = MaterialTheme.typography.bodySmall,
     )
-    saved.forEach { credentials ->
-        TextButton(onClick = { viewModel.useLanternWifi(credentials) }) { Text(credentials.ssid) }
+    saved.forEach { choice ->
+        TextButton(onClick = { viewModel.useLanternWifi(choice) }) {
+            Column {
+                Text(choice.lanternName ?: choice.wifi.ssid)
+                if (choice.lanternName != null) {
+                    Text(choice.wifi.ssid, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
     }
 }
 

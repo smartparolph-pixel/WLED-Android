@@ -8,6 +8,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,9 +31,17 @@ import kotlinx.coroutines.delay
 private const val TICK_MS = 30_000L
 private const val MILLIS_PER_SECOND = 1000L
 
-/** The lantern's status: its name, what is playing, and how long it has been on. Read only. */
+/**
+ * The lantern's status: its name, what is playing, and how long it has been on. On Direct connection it also
+ * offers [onConnectNewWifi], for a lantern moved somewhere its home WiFi doesn't reach.
+ */
 @Composable
-fun LanternStatusCard(device: DeviceWithState, presetNames: Map<Int, String>, modifier: Modifier = Modifier) {
+fun LanternStatusCard(
+    device: DeviceWithState,
+    presetNames: Map<Int, String>,
+    modifier: Modifier = Modifier,
+    onConnectNewWifi: () -> Unit = {},
+) {
     val stateInfo = device.stateInfo.value
     val online = rememberSteadyOnline(device)
     Card(
@@ -61,6 +70,10 @@ fun LanternStatusCard(device: DeviceWithState, presetNames: Map<Int, String>, mo
                     StatusLine(stringResource(R.string.lantern_status_now_playing, playing))
                     stateInfo.info.uptime?.let { OnFor(it.toLong()) }
                 }
+            }
+            if (device.isDirect) {
+                StatusLine(stringResource(R.string.home_wifi_direct_hint))
+                TextButton(onClick = onConnectNewWifi) { Text(stringResource(R.string.home_wifi_direct_action)) }
             }
         }
     }
