@@ -8,6 +8,23 @@ import kotlin.random.asKotlinRandom
 /** A lantern's own WiFi, the one it opens when the home WiFi isn't there. */
 data class LanternWifiCredentials(val ssid: String, val password: String)
 
+/** One entry of "Connect directly": a Parol WiFi and the name of the lantern it belongs to, if saved. */
+data class DirectChoice(val wifi: LanternWifiCredentials, val lanternName: String?)
+
+object DirectChoices {
+    /**
+     * The saved Parol WiFis ([wifis], by MAC) with the name of each lantern ([names], by MAC), sorted by
+     * lantern name, then WiFi name. A WiFi whose lantern was removed from the app shows its WiFi name only.
+     */
+    fun of(wifis: Map<String, LanternWifiCredentials>, names: Map<String, String>): List<DirectChoice> {
+        val byMac = names.mapKeys { normalize(it.key) }
+        return wifis.map { (mac, wifi) -> DirectChoice(wifi, byMac[normalize(mac)]?.takeIf { it.isNotBlank() }) }
+            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.lanternName ?: it.wifi.ssid })
+    }
+
+    private fun normalize(mac: String) = mac.lowercase().filter { it.isLetterOrDigit() }
+}
+
 /**
  * Rules for giving each lantern its own WiFi name and password instead of WLED's shared `WLED-AP` /
  * `wled1234`. Set with WLED's normal config API (`ap.ssid`, `ap.psk`); no firmware change.

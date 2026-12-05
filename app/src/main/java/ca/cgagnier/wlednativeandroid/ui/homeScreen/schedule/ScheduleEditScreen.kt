@@ -100,7 +100,7 @@ internal fun ScheduleEditScreen(viewModel: ScheduleViewModel, editor: ScheduleEd
             SectionLabel(R.string.schedule_at)
             SectionCard { AtSection(viewModel, editor) }
             SectionLabel(R.string.schedule_turn_device)
-            SectionCard { TurnDeviceSection(editor.action, viewModel::setAction) }
+            SectionCard { TurnDeviceSection(editor.action, state.turnOnPlaylistName, viewModel::setAction) }
             SectionLabel(R.string.schedule_repeat)
             SectionCard {
                 DayCircles(draft.days) { bit ->
@@ -257,7 +257,7 @@ private fun LocationRow(viewModel: ScheduleViewModel, editor: ScheduleEditor) {
 }
 
 @Composable
-private fun TurnDeviceSection(action: ScheduleAction, onSelect: (ScheduleAction) -> Unit) {
+private fun TurnDeviceSection(action: ScheduleAction, turnOnPlaylist: String?, onSelect: (ScheduleAction) -> Unit) {
     val options = buildList {
         add(ScheduleAction.TurnOn to stringResource(R.string.schedule_turn_on))
         add(ScheduleAction.TurnOff to stringResource(R.string.schedule_turn_off))
@@ -274,7 +274,16 @@ private fun TurnDeviceSection(action: ScheduleAction, onSelect: (ScheduleAction)
                 .clickable { onSelect(option) }
                 .padding(horizontal = 20.dp, vertical = 18.dp),
         ) {
-            Text(label, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(label, style = MaterialTheme.typography.titleLarge)
+                if (option == ScheduleAction.TurnOn && turnOnPlaylist != null) {
+                    Text(
+                        stringResource(R.string.schedule_turn_on_playlist, turnOnPlaylist),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             if (option == action) {
                 Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             }

@@ -10,6 +10,7 @@ import ca.cgagnier.wlednativeandroid.R
 import ca.cgagnier.wlednativeandroid.model.Device
 import ca.cgagnier.wlednativeandroid.service.api.DeviceApi
 import ca.cgagnier.wlednativeandroid.service.api.DeviceApiFactory
+import ca.cgagnier.wlednativeandroid.service.presets.PowerOn
 import ca.cgagnier.wlednativeandroid.service.schedule.Schedule
 import ca.cgagnier.wlednativeandroid.service.schedule.ScheduleCodec
 import ca.cgagnier.wlednativeandroid.service.schedule.ScheduleLimits
@@ -61,12 +62,18 @@ data class ScheduleUiState(
     val needsPin: Boolean = false,
     val pin: String = "",
     val editor: ScheduleEditor? = null,
+    /** The chosen playlist ([ChosenPlaylist]), if it is a playlist on the lantern: "Turn on" starts it. */
+    val chosenPlaylistId: Int? = null,
 ) {
-    fun actionFor(schedule: Schedule): ScheduleAction = when (presets[schedule.presetId]) {
-        SchedulePresets.ON_NAME -> ScheduleAction.TurnOn
-        SchedulePresets.OFF_NAME -> ScheduleAction.TurnOff
+    fun actionFor(schedule: Schedule): ScheduleAction = when {
+        presets[schedule.presetId] == SchedulePresets.ON_NAME -> ScheduleAction.TurnOn
+        schedule.presetId == chosenPlaylistId -> ScheduleAction.TurnOn
+        presets[schedule.presetId] == SchedulePresets.OFF_NAME -> ScheduleAction.TurnOff
         else -> ScheduleAction.Preset(schedule.presetId, presets[schedule.presetId].orEmpty())
     }
+
+    /** Name of the playlist "Turn on" starts, if any. */
+    val turnOnPlaylistName: String? get() = chosenPlaylistId?.let { presets[it] }
 
     val canAddAny: Boolean get() = ScheduleTrigger.entries.any { limits.canAdd(schedules, it) }
 }
@@ -205,6 +212,7 @@ class ScheduleViewModel @Inject constructor(private val deviceApiFactory: Device
             state = state.copy(
                 schedules = ScheduleCodec.decode(ins, state.currentFormat),
                 presets = SchedulePresets.names(presets),
+                chosenPlaylistId = PowerOn.bootPreset(cfg).takeIf { it in PowerOn.playlistIds(presets) },
                 ntpEnabled = ntp?.get("en") == true,
                 hasLocation = ntp.coordinate("lt") != 0.0 || ntp.coordinate("ln") != 0.0,
             )
@@ -226,7 +234,8 @@ class ScheduleViewModel @Inject constructor(private val deviceApiFactory: Device
     /** Finds or creates the preset the schedule should apply. */
     private suspend fun presetFor(api: DeviceApi, action: ScheduleAction): Int? = when (action) {
         is ScheduleAction.Preset -> action.id
-        ScheduleAction.TurnOn -> ensurePreset(api, SchedulePresets.ON_NAME, on = true)
+        // WLED stops a running playlist whenever a schedule fires, so "Turn on" starts the chosen one again.
+        ScheduleAction.TurnOn -> state.chosenPlaylistId ?: ensurePreset(api, SchedulePresets.ON_NAME, on = true)
         ScheduleAction.TurnOff -> ensurePreset(api, SchedulePresets.OFF_NAME, on = false)
     }
 
@@ -274,13 +283,19 @@ class ScheduleViewModel @Inject constructor(private val deviceApiFactory: Device
             ntp["lt"] = lat
             ntp["ln"] = lon
         }
-        val timers = ScheduleCodec.encode(schedules, state.currentFormat)
+        // "Turn on" schedules saved before they started the chosen playlist are brought up to date.
+        val scheduleOn = SchedulePresets.find(state.presets, SchedulePresets.ON_NAME)
+        val chosen = state.chosenPlaylistId
+        val upToDate = schedules.map {
+            if (chosen != null && it.presetId == scheduleOn) it.copy(presetId = chosen) else it
+        }
+        val timers = ScheduleCodec.encode(upToDate, state.currentFormat)
         val body = SchedulePayloads.configJson(timers, ntp, state.pin.ifBlank { null })
         val result = runCatchingIo {
             val response = api.postConfig(body.toRequestBody(JSON))
             when {
                 response.isSuccessful -> {
-                    state = state.copy(schedules = schedules, ntpEnabled = true)
+                    state = state.copy(schedules = upToDate, ntpEnabled = true)
                     true
                 }
 

@@ -219,7 +219,7 @@
     <!-- Preset packs -->
     <string name="preset_pack_button">Presets &amp; playlists</string>
     <string name="preset_pack_title">Presets &amp; playlists</string>
-    <string name="preset_pack_hint">Tap a playlist to play it on this device.</string>
+    <string name="preset_pack_hint">Tap a playlist to play it. It is kept: it comes back after a power cut and when a schedule turns the lantern on.</string>
     <string name="preset_pack_preparing">Preparing playlists…</string>
     <string name="preset_pack_playing">Playing</string>
     <string name="preset_pack_ready">Playlists ready. %1$s is playing now.</string>
@@ -404,4 +404,6 @@
     <string name="lantern_status_minutes">%1$d min</string>
     <string name="lantern_status_hours_minutes">%1$d h %2$d min</string>
     <string name="lantern_status_days_hours">%1$d d %2$d h</string>
+    <string name="preset_pack_selected">Selected</string>
+    <string name="schedule_turn_on_playlist">Plays %1$s</string>
 </resources>

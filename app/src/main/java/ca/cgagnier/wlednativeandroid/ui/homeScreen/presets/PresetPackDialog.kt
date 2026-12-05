@@ -47,8 +47,9 @@ private val PLAYLIST_LIST_MAX_HEIGHT = 420.dp
 
 /**
  * The device's playlists ([PresetPacks.ALL], then the user's own). Any built-in ones that are missing are
- * added without asking when this opens; tapping one plays it, and the one playing is ticked. Edit opens
- * [PresetEditorDialog].
+ * added without asking when this opens. Tapping one plays it and makes it the chosen one
+ * ([ca.cgagnier.wlednativeandroid.service.presets.ChosenPlaylist]); the one playing is ticked, the chosen one
+ * is marked "Selected" while something else plays or the lantern is off. Edit opens [PresetEditorDialog].
  */
 @Composable
 fun PresetPackDialog(device: DeviceWithState, onDismiss: () -> Unit, viewModel: PresetPackViewModel = hiltViewModel()) {
@@ -172,6 +173,7 @@ private fun PlaylistList(device: DeviceWithState, setup: PackSetupResult.Ready, 
             PlaylistRow(
                 name = name,
                 playing = id != null && id == playingId,
+                chosen = id != null && id == viewModel.chosenId,
                 starting = id != null && viewModel.starting == id,
                 enabled = id != null && viewModel.starting == null,
                 onClick = { id?.let { viewModel.play(device.device, it) } },
@@ -205,7 +207,15 @@ private fun Preparing() {
 }
 
 @Composable
-private fun PlaylistRow(name: String, playing: Boolean, starting: Boolean, enabled: Boolean, onClick: () -> Unit) {
+@Suppress("LongParameterList")
+private fun PlaylistRow(
+    name: String,
+    playing: Boolean,
+    chosen: Boolean,
+    starting: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -217,7 +227,7 @@ private fun PlaylistRow(name: String, playing: Boolean, starting: Boolean, enabl
         Text(
             text = name,
             style = MaterialTheme.typography.bodyLarge,
-            color = if (playing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            color = if (playing || chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f),
         )
         when {
@@ -227,6 +237,14 @@ private fun PlaylistRow(name: String, playing: Boolean, starting: Boolean, enabl
                 imageVector = Icons.Filled.Check,
                 contentDescription = stringResource(R.string.preset_pack_playing),
                 tint = MaterialTheme.colorScheme.primary,
+            )
+
+            // Not playing now (the lantern is off, or something else is on), but it is the one that comes
+            // back at power-up and when a "Turn on" schedule fires.
+            chosen -> Text(
+                text = stringResource(R.string.preset_pack_selected),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
             )
         }
     }

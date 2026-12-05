@@ -216,7 +216,7 @@
     <!-- Preset packs -->
     <string name="preset_pack_button">Préréglages et playlists</string>
     <string name="preset_pack_title">Préréglages et playlists</string>
-    <string name="preset_pack_hint">Touchez une playlist pour la lancer sur cet appareil.</string>
+    <string name="preset_pack_hint">Touchez une playlist pour la lancer. Elle reste sélectionnée : elle reprend après une coupure de courant et quand un horaire allume la lanterne.</string>
     <string name="preset_pack_preparing">Préparation des playlists…</string>
     <string name="preset_pack_playing">En cours</string>
     <string name="preset_pack_ready">Playlists prêtes. %1$s joue maintenant.</string>
@@ -401,4 +401,6 @@
     <string name="lantern_status_minutes">%1$d min</string>
     <string name="lantern_status_hours_minutes">%1$d h %2$d min</string>
     <string name="lantern_status_days_hours">%1$d j %2$d h</string>
+    <string name="preset_pack_selected">Sélectionnée</string>
+    <string name="schedule_turn_on_playlist">Lance %1$s</string>
 </resources>

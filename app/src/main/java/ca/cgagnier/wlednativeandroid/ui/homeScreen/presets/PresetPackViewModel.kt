@@ -26,6 +26,13 @@ class PresetPackViewModel @Inject constructor(private val installer: PresetPackI
     var playFailed by mutableStateOf(false)
         private set
 
+    /**
+     * The chosen playlist: it plays at power-up and when a "Turn on" schedule fires, and stays marked while
+     * the lantern is off or playing something else. 0 for none.
+     */
+    var chosenId by mutableStateOf(0)
+        private set
+
     var repairing by mutableStateOf(false)
         private set
 
@@ -60,8 +67,12 @@ class PresetPackViewModel @Inject constructor(private val installer: PresetPackI
         prepareJob?.cancel()
         prepareJob = viewModelScope.launch {
             val result = installer.ensureAll(device)
+            val chosen = installer.chosenId(device)
             // A late answer for a lantern no longer shown is dropped.
-            if (preparedFor == device.macAddress) setup = result
+            if (preparedFor == device.macAddress) {
+                setup = result
+                chosenId = chosen ?: 0
+            }
         }
     }
 
@@ -80,7 +91,11 @@ class PresetPackViewModel @Inject constructor(private val installer: PresetPackI
         starting = id
         playFailed = false
         viewModelScope.launch {
-            playFailed = !installer.play(device, id)
+            val played = installer.play(device, id)
+            // Also chosen, so it comes back after a power cut and when a "Turn on" schedule fires. Best
+            // effort: with a settings PIN on the lantern it still plays, it just isn't kept.
+            if (played && installer.choose(device, id)) chosenId = id
+            playFailed = !played
             starting = null
         }
     }

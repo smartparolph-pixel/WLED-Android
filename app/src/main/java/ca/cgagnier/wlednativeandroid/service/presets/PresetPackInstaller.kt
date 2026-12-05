@@ -136,19 +136,46 @@ class PresetPackInstaller @Inject constructor(private val deviceApiFactory: Devi
      * playlist is already set and still exists. A settings PIN on the lantern makes this a no-op.
      */
     private suspend fun ensurePowerOn(api: DeviceApi, ready: PackSetupResult.Ready, presets: Map<*, *>) {
-        val cfg =
-            api.getConfig().body()?.string()?.let {
-                runCatching { moshi.adapter(Map::class.java).fromJson(it) }.getOrNull()
-            }
-                ?: return
+        val cfg = readConfig(api) ?: return
         val playlists = PowerOn.playlistIds(presets) + ready.playlistIds.values
         val target = PowerOn.presetToSet(
             PowerOn.bootPreset(cfg),
             playlists,
             ready.playlistIds[PresetPacks.PLAYS_AFTER_SETUP],
         ) ?: return
-        val response = api.postConfig(PowerOn.configJson(target, PowerOn.FULL_BRIGHTNESS).toRequestBody(JSON))
+        val body = ChosenPlaylist.configJson(cfg, presets, target, PowerOn.FULL_BRIGHTNESS)
+        val response = api.postConfig(body.toRequestBody(JSON))
         if (!response.isSuccessful) Log.w(TAG, "Could not set the power-on playlist: HTTP ${response.code()}")
+    }
+
+    /**
+     * Makes playlist [id] the chosen one ([ChosenPlaylist]): it plays at power-up and "Turn on" schedules
+     * start it. A settings PIN on the lantern makes this fail (nothing changes).
+     */
+    suspend fun choose(device: Device, id: Int): Boolean = withContext(Dispatchers.IO) {
+        try {
+            val api = deviceApiFactory.create(device)
+            val cfg = readConfig(api) ?: return@withContext false
+            val presets = readPresets(api) ?: return@withContext false
+            api.postConfig(ChosenPlaylist.configJson(cfg, presets, id).toRequestBody(JSON)).isSuccessful
+        } catch (e: IOException) {
+            Log.w(TAG, "Could not choose playlist $id", e)
+            false
+        }
+    }
+
+    /** The chosen playlist (the one that plays at power-up); 0 for none, null if the lantern didn't answer. */
+    suspend fun chosenId(device: Device): Int? = withContext(Dispatchers.IO) {
+        try {
+            readConfig(deviceApiFactory.create(device))?.let { PowerOn.bootPreset(it) }
+        } catch (e: IOException) {
+            Log.w(TAG, "Could not read the power-on playlist", e)
+            null
+        }
+    }
+
+    private suspend fun readConfig(api: DeviceApi): Map<*, *>? = api.getConfig().body()?.string()?.let {
+        runCatching { moshi.adapter(Map::class.java).fromJson(it) }.getOrNull()
     }
 
     /**
@@ -255,10 +282,18 @@ class PresetPackInstaller @Inject constructor(private val deviceApiFactory: Devi
     }
 
     /**
-     * Reads presets.json back once. Planning again without any effects can only reuse what is on the
+     * Reads presets.json back (twice if needed). Planning again without any effects can only reuse what is on the
      * device, so every playlist that was planned should now be found as is.
      */
     private suspend fun verify(api: DeviceApi, plans: List<Pair<PresetPack, PackPlan>>): Boolean {
+        if (confirmed(api, plans)) return true
+        // The lantern writes presets.json a moment after answering, and a large write (the 🎲 Random list)
+        // can still be under way: look once more before warning.
+        delay(RECHECK_DELAY_MS)
+        return confirmed(api, plans)
+    }
+
+    private suspend fun confirmed(api: DeviceApi, plans: List<Pair<PresetPack, PackPlan>>): Boolean {
         val presets = readPresets(api) ?: return false
         val after = PresetPackPlanner.planAll(plans.map { it.first }, presets, effects = emptyList())
         return plans.zip(after).all { (before, now) ->

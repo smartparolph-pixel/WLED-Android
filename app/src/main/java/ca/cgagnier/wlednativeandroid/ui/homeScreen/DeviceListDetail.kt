@@ -54,6 +54,7 @@ import ca.cgagnier.wlednativeandroid.service.direct.DirectConnection
 import ca.cgagnier.wlednativeandroid.service.direct.DirectJoin
 import ca.cgagnier.wlednativeandroid.service.direct.inProgress
 import ca.cgagnier.wlednativeandroid.service.direct.ssid
+import ca.cgagnier.wlednativeandroid.service.lanternwifi.DirectChoice
 import ca.cgagnier.wlednativeandroid.service.lanternwifi.LanternWifiCredentials
 import ca.cgagnier.wlednativeandroid.service.websocket.DeviceWithState
 import ca.cgagnier.wlednativeandroid.service.websocket.getApModeDeviceWithState
@@ -221,10 +222,10 @@ private fun DrawerSheetContent(
     val settingsGuard = rememberSettingsGuard()
     var showDirectChooser by remember { mutableStateOf(false) }
     if (showDirectChooser) {
-        val wifis by viewModel.lanternWifis.collectAsStateWithLifecycle()
+        val choices by viewModel.directChoices.collectAsStateWithLifecycle()
         val join by viewModel.directJoin.collectAsStateWithLifecycle()
         DirectConnectChooser(
-            wifis = wifis.values.sortedBy { it.ssid },
+            choices = choices,
             state = join,
             onChoose = { wifi ->
                 showDirectChooser = false
@@ -279,7 +280,7 @@ private fun DrawerSheetContent(
  */
 @Composable
 private fun DirectConnectChooser(
-    wifis: List<LanternWifiCredentials>,
+    choices: List<DirectChoice>,
     state: DirectJoin,
     onChoose: (LanternWifiCredentials?) -> Unit,
     onDismiss: () -> Unit,
@@ -289,7 +290,12 @@ private fun DirectConnectChooser(
         title = { Text(stringResource(R.string.direct_connection_connect)) },
         text = {
             Column {
-                wifis.forEach { wifi -> ChooserRow(wifi.ssid, state, onClick = { onChoose(wifi) }) }
+                choices.forEach { (wifi, name) ->
+                    // The lantern's name, which is what people remember, with its WiFi name under it.
+                    ChooserRow(name ?: wifi.ssid, state, ssid = wifi.ssid, detail = wifi.ssid.takeIf { name != null }) {
+                        onChoose(wifi)
+                    }
+                }
                 ChooserRow(
                     stringResource(R.string.direct_connection_new_parol),
                     state,
@@ -304,7 +310,13 @@ private fun DirectConnectChooser(
 }
 
 @Composable
-private fun ChooserRow(label: String, state: DirectJoin, ssid: String = label, onClick: () -> Unit) {
+private fun ChooserRow(
+    label: String,
+    state: DirectJoin,
+    ssid: String = label,
+    detail: String? = null,
+    onClick: () -> Unit,
+) {
     val current = state.ssid == ssid && (state.inProgress || state is DirectJoin.Connected)
     val status = when {
         !current -> null
@@ -325,6 +337,7 @@ private fun ChooserRow(label: String, state: DirectJoin, ssid: String = label, o
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(label, style = MaterialTheme.typography.bodyLarge)
+                detail?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                 status?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall) }
             }
             when {

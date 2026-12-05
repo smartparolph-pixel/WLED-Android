@@ -214,7 +214,7 @@
     <!-- Preset packs -->
     <string name="preset_pack_button">预设和播放列表</string>
     <string name="preset_pack_title">预设和播放列表</string>
-    <string name="preset_pack_hint">点按播放列表即可在此设备上播放。</string>
+    <string name="preset_pack_hint">点按播放列表即可播放。它会被保留：断电恢复后以及日程开灯时都会继续播放。</string>
     <string name="preset_pack_preparing">正在准备播放列表…</string>
     <string name="preset_pack_playing">正在播放</string>
     <string name="preset_pack_ready">播放列表已就绪。%1$s 正在播放。</string>
@@ -399,4 +399,6 @@
     <string name="lantern_status_minutes">%1$d 分钟</string>
     <string name="lantern_status_hours_minutes">%1$d 小时 %2$d 分钟</string>
     <string name="lantern_status_days_hours">%1$d 天 %2$d 小时</string>
+    <string name="preset_pack_selected">已选择</string>
+    <string name="schedule_turn_on_playlist">播放 %1$s</string>
 </resources>

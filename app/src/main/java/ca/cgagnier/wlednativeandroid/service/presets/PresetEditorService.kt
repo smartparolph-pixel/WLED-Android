@@ -65,15 +65,8 @@ class PresetEditorService @Inject constructor(
         }
     }
 
-    /** Makes the lantern start playlist [id] when power comes back. */
-    suspend fun setPowerOn(device: Device, id: Int): Boolean = withContext(Dispatchers.IO) {
-        try {
-            deviceApiFactory.create(device).postConfig(PowerOn.configJson(id).toRequestBody(JSON)).isSuccessful
-        } catch (e: IOException) {
-            Log.w(TAG, "Could not set the power-on playlist", e)
-            false
-        }
-    }
+    /** Makes the lantern start playlist [id] when power comes back and when a "Turn on" schedule fires. */
+    suspend fun setPowerOn(device: Device, id: Int): Boolean = installer.choose(device, id)
 
     /** Sends one state call (save, delete or preview). */
     suspend fun post(device: Device, body: String): Boolean = withContext(Dispatchers.IO) {
