@@ -22,8 +22,11 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.res.painterResource
@@ -33,7 +36,7 @@ import ca.cgagnier.wlednativeandroid.R
 import ca.cgagnier.wlednativeandroid.service.direct.DirectJoin
 import ca.cgagnier.wlednativeandroid.service.direct.inProgress
 import ca.cgagnier.wlednativeandroid.service.direct.ssid
-import ca.cgagnier.wlednativeandroid.ui.homeScreen.share.scanShareCode
+import ca.cgagnier.wlednativeandroid.ui.homeScreen.share.ScanShareCodeDialog
 import ca.cgagnier.wlednativeandroid.util.openUriSafely
 
 @Suppress("LongParameterList") // One callback per drawer item.
@@ -141,7 +144,8 @@ private fun DrawerMainActions(
         onClick = provisionDevice,
         modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
     )
-    val context = LocalContext.current
+    var scanning by rememberSaveable { mutableStateOf(false) }
+    if (scanning) ScanShareCodeDialog(onDismiss = { scanning = false })
     NavigationDrawerItem(
         label = { Text(text = stringResource(R.string.share_scan_menu_item)) },
         icon = {
@@ -151,7 +155,7 @@ private fun DrawerMainActions(
             )
         },
         selected = false,
-        onClick = { scanShareCode(context) },
+        onClick = { scanning = true },
         modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
     )
     ToggleHiddenDeviceButton(showHiddenDevices, toggleShowHiddenDevices)

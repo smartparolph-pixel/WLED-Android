@@ -13,6 +13,9 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only used on the "Scan Parol QR code" screen; frames are decoded on the phone and never saved or sent. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
     <application
         android:name=".DevicesApplication"
@@ -64,11 +67,6 @@
                 <data android:scheme="http" android:host="4.3.2.1" />
             </intent-filter>
         </activity>
-
-        <!-- Google's code scanner (Play services) downloads its scanning module ahead of first use. -->
-        <meta-data
-            android:name="com.google.mlkit.vision.DEPENDENCIES"
-            android:value="barcode_ui" />
 
         <receiver
             android:name=".widget.WledWidgetReceiver"

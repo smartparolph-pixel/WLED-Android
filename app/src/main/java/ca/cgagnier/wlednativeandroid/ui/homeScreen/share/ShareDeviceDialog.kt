@@ -3,7 +3,6 @@ package ca.cgagnier.wlednativeandroid.ui.homeScreen.share
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -29,16 +28,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.set
-import androidx.core.net.toUri
 import ca.cgagnier.wlednativeandroid.R
-import ca.cgagnier.wlednativeandroid.domain.DeepLink
 import ca.cgagnier.wlednativeandroid.domain.DeepLinkHandler
 import ca.cgagnier.wlednativeandroid.model.Device
 import ca.cgagnier.wlednativeandroid.ui.components.deviceName
 import ca.cgagnier.wlednativeandroid.util.openUriSafely
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
-import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
@@ -131,24 +125,4 @@ private fun qrBitmap(text: String): ImageBitmap {
         }
     }
     return bitmap.asImageBitmap()
-}
-
-/**
- * Scans a "Share Parol" QR code with Google's code scanner (Play services; the app needs no camera
- * permission) and opens it, which adds the lantern and shows it.
- */
-fun scanShareCode(context: Context) {
-    val options = GmsBarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_QR_CODE).build()
-    GmsBarcodeScanning.getClient(context, options).startScan()
-        .addOnSuccessListener { barcode ->
-            val uri = barcode.rawValue.orEmpty().toUri()
-            if (DeepLinkHandler().parseUri(uri) is DeepLink.Address) {
-                context.startActivity(DeepLinkHandler.createViewIntent(context, uri))
-            } else {
-                Toast.makeText(context, R.string.share_scan_not_parol, Toast.LENGTH_LONG).show()
-            }
-        }
-        .addOnFailureListener {
-            Toast.makeText(context, R.string.share_scan_unavailable, Toast.LENGTH_LONG).show()
-        }
 }

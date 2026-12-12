@@ -305,6 +305,10 @@
     <string name="share_scan_menu_item">扫描 Parol 二维码</string>
     <string name="share_scan_not_parol">此二维码不是 Sinag 灯笼二维码。</string>
     <string name="share_scan_unavailable">此手机无法使用二维码扫描。</string>
+    <string name="share_scan_hint">将相机对准另一部手机上的二维码。</string>
+    <string name="share_scan_camera_rationale">Sinag 仅使用相机读取另一部手机上的 Parol 二维码。画面只留在本机，不会被保存或发送。</string>
+    <string name="share_scan_allow_camera">允许使用相机</string>
+    <string name="share_scan_camera_denied">Sinag 的相机权限已关闭。请在设置中开启以扫描，或改为打开分享的链接。</string>
     <string name="provision_device_name">灯笼名称</string>
     <string name="provision_device_name_hint">会显示在所有使用此灯笼的手机上。</string>
     <string name="provision_error_name_required">请输入灯笼名称。</string>

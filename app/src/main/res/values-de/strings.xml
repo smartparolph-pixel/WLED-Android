@@ -308,6 +308,10 @@
     <string name="share_scan_menu_item">Parol-QR-Code scannen</string>
     <string name="share_scan_not_parol">Dieser QR-Code ist kein Sinag-Laternen-Code.</string>
     <string name="share_scan_unavailable">Der QR-Scanner ist auf diesem Telefon nicht verfügbar.</string>
+    <string name="share_scan_hint">Richte die Kamera auf den QR-Code auf dem anderen Telefon.</string>
+    <string name="share_scan_camera_rationale">Sinag nutzt die Kamera nur, um den Parol-QR-Code eines anderen Telefons zu lesen. Das Bild bleibt auf diesem Telefon und wird nie gespeichert oder gesendet.</string>
+    <string name="share_scan_allow_camera">Kamera erlauben</string>
+    <string name="share_scan_camera_denied">Der Kamerazugriff ist für Sinag deaktiviert. Aktiviere ihn in den Einstellungen, um zu scannen, oder öffne stattdessen den geteilten Link.</string>
     <string name="provision_device_name">Name der Laterne</string>
     <string name="provision_device_name_hint">Wird auf jedem Telefon angezeigt, das diese Laterne nutzt.</string>
     <string name="provision_error_name_required">Gib einen Namen für die Laterne ein.</string>
