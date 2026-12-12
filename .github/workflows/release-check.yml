@@ -40,20 +40,25 @@ jobs:
       - name: Build release APK
         run: ./gradlew :app:assembleRelease
 
-      - name: No ML Kit or Play services code in the APK
+      - name: No ML Kit, Play services or Firebase classes or manifest entries in the APK
+        # Looks for class descriptors (Lcom/google/...;) rather than any string: OkHttp names Play services'
+        # TLS provider ("com.google.android.gms.org.conscrypt.") as a plain string to detect it, and that is
+        # not Play services code. The binary manifest stores strings as UTF-16, hence strings -e l.
         run: |
           APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
           echo "APK: $APK"
           mkdir apk && unzip -q "$APK" -d apk
-          FOUND=$( (for dex in apk/classes*.dex; do strings "$dex"; done; strings apk/AndroidManifest.xml) \
-            | grep -E "com/google/mlkit|com\.google\.mlkit|com/google/android/gms|com\.google\.android\.gms|firebase" \
-            | sort -u || true)
-          if [ -n "$FOUND" ]; then
-            echo "$FOUND"
-            echo "::error::ML Kit, Play services or Firebase code is in the release APK (see above)."
+          CLASSES=$(for dex in apk/classes*.dex; do strings "$dex"; done \
+            | grep -E "Lcom/google/(mlkit|android/gms|firebase)/" | sort -u || true)
+          MANIFEST=$( (strings apk/AndroidManifest.xml; strings -e l apk/AndroidManifest.xml) \
+            | grep -E "com\.google\.mlkit|com\.google\.android\.gms|com\.google\.firebase" | sort -u || true)
+          if [ -n "$CLASSES$MANIFEST" ]; then
+            echo "$CLASSES"
+            echo "$MANIFEST"
+            echo "::error::ML Kit, Play services or Firebase is in the release APK (see above)."
             exit 1
           fi
-          echo "No ML Kit, Play services or Firebase classes in $APK."
+          echo "No ML Kit, Play services or Firebase classes or manifest entries in $APK."
 
       - name: Upload release APK and dependency list
         if: always()
