@@ -6,8 +6,9 @@ download page when it is not.
 | File | Upload to | Notes |
 |---|---|---|
 | `sinaginstall.html` | `https://sinagtechlabs.com/sinaginstall.html` (and the same on `www.`) | Fill in `APP_STORE_URL` and `ANDROID_PACKAGE` at the top of the script once the apps are published. |
-| `.well-known/apple-app-site-association` | `https://sinagtechlabs.com/.well-known/apple-app-site-association` | No file extension. Served as `application/json` over HTTPS, no redirects. Replace `TEAMID.BUNDLEID` with Sinag's Apple Team ID and bundle id. |
-| `.well-known/assetlinks.json` | `https://sinagtechlabs.com/.well-known/assetlinks.json` | Replace the package name and the SHA-256 of the **Play app signing** key (Play Console → Setup → App signing). |
+| `.well-known/apple-app-site-association` | `https://sinagtechlabs.com/.well-known/apple-app-site-association` | No file extension. Served as `application/json` over HTTPS, no redirects. Replace `TEAMID` with Sinag's Apple Team ID (bundle id is `com.sinagtechlabs.sinag`). |
+| `privacy.html` | `https://sinagtechlabs.com/privacy.html` | **Draft.** Fill in the TODOs and get it reviewed first. Both apps link to this address; the stores require it. Keep `PRIVACY.md` in both repos in sync. |
+| `.well-known/assetlinks.json` | `https://sinagtechlabs.com/.well-known/assetlinks.json` | Package name is set to `com.sinagtechlabs.sinag`; replace the SHA-256 of the **Play app signing** key (Play Console → Setup → App signing). |
 
 Both `.well-known` files must also be served on `www.sinagtechlabs.com` if links use `www.`.
 

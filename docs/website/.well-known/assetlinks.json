@@ -3,7 +3,7 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "ANDROID_PACKAGE_NAME",
+      "package_name": "com.sinagtechlabs.sinag",
       "sha256_cert_fingerprints": ["SHA256:OF:THE:PLAY:APP:SIGNING:KEY"]
     }
   }
