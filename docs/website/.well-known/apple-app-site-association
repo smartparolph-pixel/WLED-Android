@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID.BUNDLEID"],
+        "appIDs": ["TEAMID.com.sinagtechlabs.sinag"],
         "components": [
           { "/": "/sinaginstall.html", "comment": "Share Parol links: opens Sinag when installed" }
         ]

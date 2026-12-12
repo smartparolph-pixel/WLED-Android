@@ -16,7 +16,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "ca.cgagnier.wlednativeandroid"
+        applicationId = "com.sinagtechlabs.sinag"
         minSdk = 24
         targetSdk = 36
         versionCode =

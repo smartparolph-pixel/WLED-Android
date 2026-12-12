@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -187,7 +188,22 @@ private fun DrawerExternalLinks(uriHandler: UriHandler) {
         onClick = { uriHandler.openUriSafely("https://kno.wled.ge/") },
         modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
     )
+    NavigationDrawerItem(
+        label = { Text(text = stringResource(R.string.privacy_policy)) },
+        icon = {
+            Icon(
+                imageVector = Icons.Filled.Lock,
+                contentDescription = null,
+            )
+        },
+        selected = false,
+        onClick = { uriHandler.openUriSafely(PRIVACY_POLICY_URL) },
+        modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
+    )
 }
+
+/** Required by Google Play's User Data policy: the policy must be reachable from inside the app. */
+const val PRIVACY_POLICY_URL = "https://sinagtechlabs.com/privacy.html"
 
 @Composable
 private fun ToggleHiddenDeviceButton(showHiddenDevices: Boolean, toggleShowHiddenDevices: () -> Unit) {
