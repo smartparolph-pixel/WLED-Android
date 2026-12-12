@@ -250,6 +250,13 @@ private fun LocationRow(viewModel: ScheduleViewModel, editor: ScheduleEditor) {
         )
     }
     if (!state.hasLocation || failed) {
+        // Said before Android's location prompt, which the button opens.
+        Text(
+            text = stringResource(R.string.schedule_location_rationale),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 8.dp),
+        )
         OutlinedButton(onClick = requestLocation, modifier = Modifier.padding(top = 8.dp)) {
             Text(stringResource(R.string.schedule_use_phone_location))
         }

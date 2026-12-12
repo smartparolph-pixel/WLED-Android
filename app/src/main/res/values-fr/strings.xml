@@ -419,4 +419,6 @@
     <string name="home_wifi_restarting">Enregistré. Le Parol redémarre pour se connecter à « %1$s ». Connectez aussi ce téléphone à « %1$s » ; le Parol apparaît dans la liste dans une minute environ.</string>
     <string name="home_wifi_direct_hint">Déplacé dans un nouvel endroit ? Connectez le Parol au Wi-Fi de cet endroit.</string>
     <string name="home_wifi_direct_action">Connecter à un nouveau Wi-Fi</string>
+    <string name="provision_wifi_location_rationale">Pour lister les réseaux WiFi à proximité, Android a besoin de l\'autorisation de localisation. Sinag n\'utilise pas votre position.</string>
+    <string name="schedule_location_rationale">Votre position est envoyée uniquement à votre lanterne, pour que les heures de lever et de coucher du soleil soient justes.</string>
 </resources>

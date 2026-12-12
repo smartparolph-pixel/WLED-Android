@@ -17,6 +17,11 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
+    <!-- usesCleartextTraffic stays app-wide on purpose: WLED controllers (the lanterns) speak plain HTTP and
+         WebSocket only, with no HTTPS. A network security config can't limit cleartext to the local network,
+         because it matches host names, not IP ranges, and Sinag reaches lanterns at whatever address the home
+         router gives them (192.168.x.x, 10.x.x.x, ...), at 4.3.2.1 on a lantern's own WiFi, or at .local names.
+         Sinag talks to nothing else over HTTP: firmware checks and downloads (GitHub) use HTTPS. -->
     <application
         android:name=".DevicesApplication"
         android:allowBackup="true"

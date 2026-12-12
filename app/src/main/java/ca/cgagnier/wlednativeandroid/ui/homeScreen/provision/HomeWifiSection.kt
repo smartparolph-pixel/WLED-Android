@@ -58,10 +58,12 @@ internal fun HomeWifiSection(state: ProvisionState, step: ProvisionStep.Form, vi
     val scan = {
         if (viewModel.canScanWifi()) viewModel.scanWifi() else permission.launch(viewModel.wifiScanPermissions)
     }
-    // Scan as soon as the form opens.
+    // Scan as soon as the form opens, unless Android's location prompt would come first: then the list says why
+    // it is needed and the user starts the scan (and the prompt) themselves.
+    val explainPermission = !viewModel.canScanWifi() && wifi.problem == null && !wifi.scanning
     LaunchedEffect(Unit) {
         val waiting = wifi.scanned || wifi.scanning || wifi.problem != null
-        if (!wifi.manual && !waiting) scan()
+        if (!wifi.manual && !waiting && viewModel.canScanWifi()) scan()
     }
 
     Text(
@@ -86,13 +88,23 @@ internal fun HomeWifiSection(state: ProvisionState, step: ProvisionStep.Form, vi
 
         wifi.chosen != null -> ChosenWifi(wifi.chosen, onChange = viewModel::changeWifi)
 
-        else -> WifiList(
-            wifi,
-            step,
-            onScan = scan,
-            onChoose = viewModel::chooseWifi,
-            onManual = viewModel::enterWifiManually,
-        )
+        else -> {
+            if (explainPermission) {
+                Text(
+                    text = stringResource(R.string.provision_wifi_location_rationale),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                )
+            }
+            WifiList(
+                wifi,
+                step,
+                onScan = scan,
+                onChoose = viewModel::chooseWifi,
+                onManual = viewModel::enterWifiManually,
+            )
+        }
     }
 }
 
@@ -161,7 +173,7 @@ private fun WifiList(
             }
             ActionRow(
                 icon = R.drawable.outline_refresh_24,
-                text = R.string.provision_wifi_scan_again,
+                text = if (wifi.scanned) R.string.provision_wifi_scan_again else R.string.provision_wifi_scan,
                 enabled = !wifi.scanning,
                 onClick = onScan,
             )

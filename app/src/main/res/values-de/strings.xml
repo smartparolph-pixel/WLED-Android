@@ -420,4 +420,6 @@
     <string name="home_wifi_restarting">Gespeichert. Der Parol startet neu und verbindet sich mit „%1$s“. Verbinde dieses Telefon auch mit „%1$s“; der Parol erscheint in etwa einer Minute in der Liste.</string>
     <string name="home_wifi_direct_hint">An einen neuen Ort gebracht? Verbinde den Parol mit dem WLAN dort.</string>
     <string name="home_wifi_direct_action">Mit neuem WLAN verbinden</string>
+    <string name="provision_wifi_location_rationale">Um WLAN-Netzwerke in der Nähe anzuzeigen, braucht Android die Standortberechtigung. Sinag nutzt deinen Standort nicht.</string>
+    <string name="schedule_location_rationale">Dein Standort wird nur an deine Laterne gesendet, damit die Zeiten für Sonnenauf- und -untergang stimmen.</string>
 </resources>
