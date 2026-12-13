@@ -426,6 +426,7 @@
     <string name="demo_mode">Demo-Modus</string>
     <string name="demo_mode_try">Demo-Modus testen</string>
     <string name="demo_mode_hint">Noch keine Laterne? Teste die App mit einer simulierten Parol.</string>
+    <string name="demo_mode_hint_with_lanterns">Keine Laterne in der Nähe? Teste eine simulierte Parol.</string>
     <string name="demo_mode_on">An</string>
     <string name="demo_mode_off">Aus</string>
     <string name="demo_mode_failed">Der Demo-Modus konnte nicht starten. Schließe andere Apps und versuche es erneut.</string>

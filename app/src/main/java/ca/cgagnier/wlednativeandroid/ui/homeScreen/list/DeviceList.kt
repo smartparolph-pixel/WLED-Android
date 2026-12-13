@@ -50,6 +50,7 @@ import ca.cgagnier.wlednativeandroid.service.websocket.getApModeDeviceWithState
 import ca.cgagnier.wlednativeandroid.ui.applock.rememberSettingsGuard
 import ca.cgagnier.wlednativeandroid.ui.components.DeviceInfoTwoRows
 import ca.cgagnier.wlednativeandroid.ui.components.SinagLockup
+import ca.cgagnier.wlednativeandroid.ui.demo.DemoModeOffer
 import ca.cgagnier.wlednativeandroid.ui.homeScreen.shortcuts.DeviceShortcutBar
 import ca.cgagnier.wlednativeandroid.ui.theme.DeviceTheme
 import kotlinx.coroutines.delay
@@ -217,6 +218,19 @@ fun DeviceList(
                             onItemClick = onItemClick,
                             onItemEdit = onItemEdit,
                             viewModel = viewModel,
+                        )
+                    }
+
+                    // Keep "Try Demo Mode" reachable once real lanterns fill the list (reviewers, demos in store).
+                    // Only offered, never turned on by itself.
+                    item(key = "demo_mode_offer") {
+                        DemoModeOffer(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp)
+                                .padding(top = 24.dp)
+                                .animateItem(),
+                            hint = R.string.demo_mode_hint_with_lanterns,
                         )
                     }
 

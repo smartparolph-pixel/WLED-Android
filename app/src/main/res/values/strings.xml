@@ -428,6 +428,7 @@
     <string name="demo_mode">Demo Mode</string>
     <string name="demo_mode_try">Try Demo Mode</string>
     <string name="demo_mode_hint">No lantern yet? Try a simulated Parol to explore the app.</string>
+    <string name="demo_mode_hint_with_lanterns">No lantern nearby? Try a simulated Parol.</string>
     <string name="demo_mode_on">On</string>
     <string name="demo_mode_off">Off</string>
     <string name="demo_mode_failed">Demo Mode couldn\'t start. Close other apps and try again.</string>

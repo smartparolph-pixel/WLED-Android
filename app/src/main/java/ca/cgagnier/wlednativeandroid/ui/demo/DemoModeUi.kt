@@ -1,6 +1,7 @@
 package ca.cgagnier.wlednativeandroid.ui.demo
 
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -27,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -72,12 +74,26 @@ fun TryDemoModeButton(
     }
 }
 
-/** "No lantern yet?" and the [TryDemoModeButton], for the empty list and the Add screen. */
+/**
+ * A hint and the [TryDemoModeButton], for the empty list, the end of the lantern list and the Add screen.
+ * Hidden while Demo Mode is on: the Demo Parol is then in the list, and the drawer switch turns it off.
+ */
 @Composable
-fun DemoModeOffer(modifier: Modifier = Modifier, onStarted: () -> Unit = {}) {
+fun DemoModeOffer(
+    modifier: Modifier = Modifier,
+    @StringRes hint: Int = R.string.demo_mode_hint,
+    onStarted: () -> Unit = {},
+    viewModel: DemoModeViewModel = hiltViewModel(),
+) {
+    val isOn by viewModel.isOn.collectAsStateWithLifecycle()
+    if (isOn) return
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(stringResource(R.string.demo_mode_hint), style = MaterialTheme.typography.bodySmall)
-        TryDemoModeButton(modifier = Modifier.padding(top = 8.dp), onStarted = onStarted)
+        Text(
+            stringResource(hint),
+            style = MaterialTheme.typography.bodySmall,
+            textAlign = TextAlign.Center,
+        )
+        TryDemoModeButton(modifier = Modifier.padding(top = 8.dp), onStarted = onStarted, viewModel = viewModel)
     }
 }
 
