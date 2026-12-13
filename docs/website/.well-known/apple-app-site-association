@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.com.sinagtechlabs.sinag"],
+        "components": [
+          { "/": "/sinaginstall.html", "comment": "Share Parol links: opens Sinag when installed" }
+        ]
+      }
+    ]
+  }
+}

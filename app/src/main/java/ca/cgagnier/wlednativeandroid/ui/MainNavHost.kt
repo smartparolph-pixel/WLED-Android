@@ -16,8 +16,9 @@ import ca.cgagnier.wlednativeandroid.ui.settingsScreen.Settings
 import kotlinx.serialization.Serializable
 
 /**
- * Splash → Log in / Sign up → device list. An account is required before the device screens open;
- * signing out (Settings) returns to Log in with a cleared back stack.
+ * Splash → Log in / Sign up → device list. With Sinag accounts on (BuildConfig.SINAG_ACCOUNTS, debug builds only
+ * for now) an account is required before the device screens open, and signing out (Settings) returns to Log in
+ * with a cleared back stack. Store builds go from the splash straight to the device list.
  */
 @Composable
 @Suppress("LongMethod") // The whole navigation graph lives in one place on purpose.

@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import ca.cgagnier.wlednativeandroid.BuildConfig
 import ca.cgagnier.wlednativeandroid.R
 import ca.cgagnier.wlednativeandroid.service.auth.AuthError
 import ca.cgagnier.wlednativeandroid.service.auth.AuthResult
@@ -38,7 +39,14 @@ private fun AuthError.message(): Int = when (this) {
 
 enum class SplashDestination { MAIN, LOGIN }
 
-/** Shows the splash for [MIN_SPLASH_MILLIS], then routes on whether a session exists. */
+/** Log in is asked for only when accounts are on and nobody is signed in. */
+fun splashDestination(accountsEnabled: Boolean, hasSession: Boolean): SplashDestination =
+    if (accountsEnabled && !hasSession) SplashDestination.LOGIN else SplashDestination.MAIN
+
+/**
+ * Shows the splash for [MIN_SPLASH_MILLIS], then routes on whether a session exists. Without Sinag accounts
+ * ([BuildConfig.SINAG_ACCOUNTS] is off, as in store builds) it always goes to the device list.
+ */
 @HiltViewModel
 class SplashViewModel @Inject constructor(private val authService: AuthService) : ViewModel() {
     var destination by mutableStateOf<SplashDestination?>(null)
@@ -46,9 +54,9 @@ class SplashViewModel @Inject constructor(private val authService: AuthService) 
 
     init {
         viewModelScope.launch {
-            val session = async { authService.currentSession() }
+            val session = async { if (BuildConfig.SINAG_ACCOUNTS) authService.currentSession() else null }
             delay(MIN_SPLASH_MILLIS)
-            destination = if (session.await() != null) SplashDestination.MAIN else SplashDestination.LOGIN
+            destination = splashDestination(BuildConfig.SINAG_ACCOUNTS, hasSession = session.await() != null)
         }
     }
 
