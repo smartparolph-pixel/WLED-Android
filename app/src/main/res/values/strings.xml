@@ -429,6 +429,15 @@
     <string name="demo_mode_try">Try Demo Mode</string>
     <string name="demo_mode_hint">No lantern yet? Try a simulated Parol to explore the app.</string>
     <string name="demo_mode_hint_with_lanterns">No lantern nearby? Try a simulated Parol.</string>
+
+    <!-- Can't see your Parol? -->
+    <string name="cant_see_parol_title">Can\'t see your Parol?</string>
+    <string name="cant_see_parol_intro">A Parol isn\'t tied to one phone. Any phone with Sinag can add it, and you don\'t need to remove it from the other phone first.</string>
+    <string name="cant_see_parol_same_wifi">Join the same WiFi as the Parol. Guest networks usually keep phones and lanterns apart.</string>
+    <string name="cant_see_parol_hotspot">If the Parol was set up on another phone\'s hotspot, join that hotspot.</string>
+    <string name="cant_see_parol_isolation">Some routers stop devices from seeing each other (AP or client isolation). Turn that off in the router settings.</string>
+    <string name="cant_see_parol_share">On the phone that already has the Parol, open it and tap Share Parol. Then choose Scan Parol QR code in this app\'s menu.</string>
+    <string name="cant_see_parol_bullet">• %1$s</string>
     <string name="demo_mode_on">On</string>
     <string name="demo_mode_off">Off</string>
     <string name="demo_mode_failed">Demo Mode couldn\'t start. Close other apps and try again.</string>
