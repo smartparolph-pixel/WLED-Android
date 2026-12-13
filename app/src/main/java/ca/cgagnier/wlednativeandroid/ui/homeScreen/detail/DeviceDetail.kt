@@ -5,9 +5,11 @@ import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import ca.cgagnier.wlednativeandroid.R
+import ca.cgagnier.wlednativeandroid.service.demo.DemoMode
 import ca.cgagnier.wlednativeandroid.service.websocket.DeviceWithState
 import ca.cgagnier.wlednativeandroid.ui.applock.rememberSettingsGuard
 import ca.cgagnier.wlednativeandroid.ui.components.DeviceInfoTwoRows
@@ -45,6 +48,7 @@ import ca.cgagnier.wlednativeandroid.ui.components.LoadingState
 import ca.cgagnier.wlednativeandroid.ui.components.WebViewState
 import ca.cgagnier.wlednativeandroid.ui.components.rememberSaveableWebViewState
 import ca.cgagnier.wlednativeandroid.ui.components.rememberWebViewNavigator
+import ca.cgagnier.wlednativeandroid.ui.demo.DemoParolPreview
 import ca.cgagnier.wlednativeandroid.ui.homeScreen.schedule.ScheduleDialog
 
 private const val TAG = "ui.DeviceDetail"
@@ -95,11 +99,16 @@ fun DeviceDetail(
                     // navigator.loadUrl(device.getDeviceUrl())
                 }
             }
-            DeviceWebView(
-                device.device,
-                state = webViewState,
-                navigator = navigator,
-            )
+            if (DemoMode.isDemo(device.device)) {
+                DemoParolPreview(modifier = Modifier.padding(bottom = 4.dp))
+            }
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                DeviceWebView(
+                    device.device,
+                    state = webViewState,
+                    navigator = navigator,
+                )
+            }
         }
     }
     if (showSchedule) {

@@ -37,6 +37,7 @@ import ca.cgagnier.wlednativeandroid.R
 import ca.cgagnier.wlednativeandroid.service.direct.DirectJoin
 import ca.cgagnier.wlednativeandroid.service.direct.inProgress
 import ca.cgagnier.wlednativeandroid.service.direct.ssid
+import ca.cgagnier.wlednativeandroid.ui.demo.DemoModeDrawerItem
 import ca.cgagnier.wlednativeandroid.ui.homeScreen.share.ScanShareCodeDialog
 import ca.cgagnier.wlednativeandroid.util.openUriSafely
 
@@ -59,6 +60,7 @@ internal fun DrawerContent(
         DrawerHeader()
         DrawerMainActions(addDevice, provisionDevice, showHiddenDevices, toggleShowHiddenDevices, openSettings)
         directConnection?.let { DirectConnectionItem(it) }
+        DemoModeDrawerItem()
         HorizontalDivider(modifier = Modifier.padding(12.dp))
         DrawerExternalLinks(uriHandler)
         Spacer(Modifier.height(24.dp))

@@ -422,4 +422,12 @@
     <string name="home_wifi_direct_action">Connecter à un nouveau Wi-Fi</string>
     <string name="provision_wifi_location_rationale">Pour lister les réseaux WiFi à proximité, Android a besoin de l\'autorisation de localisation. Sinag n\'utilise pas votre position.</string>
     <string name="schedule_location_rationale">Votre position est envoyée uniquement à votre lanterne, pour que les heures de lever et de coucher du soleil soient justes.</string>
+    <string name="demo_mode">Mode démo</string>
+    <string name="demo_mode_try">Essayer le mode démo</string>
+    <string name="demo_mode_hint">Pas encore de lanterne ? Essayez un Parol simulé pour découvrir l\'app.</string>
+    <string name="demo_mode_on">Activé</string>
+    <string name="demo_mode_off">Désactivé</string>
+    <string name="demo_mode_failed">Le mode démo n\'a pas pu démarrer. Fermez d\'autres apps et réessayez.</string>
+    <string name="demo_preview_description">Aperçu du Parol de démo : %1$s, luminosité %2$d %%, effet %3$s</string>
+    <string name="demo_preview_caption">Mode démo · %1$s</string>
 </resources>

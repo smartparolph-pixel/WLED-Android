@@ -423,4 +423,12 @@
     <string name="home_wifi_direct_action">Mit neuem WLAN verbinden</string>
     <string name="provision_wifi_location_rationale">Um WLAN-Netzwerke in der Nähe anzuzeigen, braucht Android die Standortberechtigung. Sinag nutzt deinen Standort nicht.</string>
     <string name="schedule_location_rationale">Dein Standort wird nur an deine Laterne gesendet, damit die Zeiten für Sonnenauf- und -untergang stimmen.</string>
+    <string name="demo_mode">Demo-Modus</string>
+    <string name="demo_mode_try">Demo-Modus testen</string>
+    <string name="demo_mode_hint">Noch keine Laterne? Teste die App mit einer simulierten Parol.</string>
+    <string name="demo_mode_on">An</string>
+    <string name="demo_mode_off">Aus</string>
+    <string name="demo_mode_failed">Der Demo-Modus konnte nicht starten. Schließe andere Apps und versuche es erneut.</string>
+    <string name="demo_preview_description">Vorschau der Demo-Parol: %1$s, %2$d %% Helligkeit, Effekt %3$s</string>
+    <string name="demo_preview_caption">Demo-Modus · %1$s</string>
 </resources>

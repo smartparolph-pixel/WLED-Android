@@ -25,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ca.cgagnier.wlednativeandroid.R
+import ca.cgagnier.wlednativeandroid.ui.demo.DemoModeOffer
 
 @Composable
 fun NoDevicesItem(
@@ -67,6 +68,7 @@ fun NoDevicesItem(
                 Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                 Text(stringResource(R.string.add_a_device))
             }
+            DemoModeOffer(modifier = Modifier.padding(top = 24.dp))
 
             if (shouldShowHiddenDevices) {
                 Text(
