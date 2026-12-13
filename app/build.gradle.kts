@@ -16,7 +16,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "ca.cgagnier.wlednativeandroid"
+        applicationId = "com.sinagtechlabs.sinag"
         minSdk = 24
         targetSdk = 36
         versionCode =
@@ -101,6 +101,12 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     implementation(composeBom)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.biometric)
+    implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
+    implementation(libs.zxing.core)
     implementation(libs.androidx.adaptive)
     implementation(libs.androidx.adaptive.layout)
     implementation(libs.androidx.adaptive.navigation)
