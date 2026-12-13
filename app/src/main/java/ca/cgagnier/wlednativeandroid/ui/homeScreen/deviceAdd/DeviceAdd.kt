@@ -45,6 +45,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import ca.cgagnier.wlednativeandroid.R
 import ca.cgagnier.wlednativeandroid.ui.components.deviceName
+import ca.cgagnier.wlednativeandroid.ui.demo.DemoModeOffer
 
 @Composable
 fun DeviceAdd(
@@ -166,6 +167,7 @@ private fun step1AddressForm(
             Text(stringResource(R.string.add))
         }
     }
+    DemoModeOffer(modifier = Modifier.padding(top = 16.dp), onStarted = onDismissRequest)
 }
 
 @Composable

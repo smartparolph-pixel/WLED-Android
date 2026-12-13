@@ -425,4 +425,12 @@
     <string name="home_wifi_direct_action">Connect to a new WiFi</string>
     <string name="provision_wifi_location_rationale">To list nearby WiFi networks, Android needs location permission. Sinag doesn\'t use your location.</string>
     <string name="schedule_location_rationale">Your location is sent only to your lantern so sunrise and sunset times are right.</string>
+    <string name="demo_mode">Demo Mode</string>
+    <string name="demo_mode_try">Try Demo Mode</string>
+    <string name="demo_mode_hint">No lantern yet? Try a simulated Parol to explore the app.</string>
+    <string name="demo_mode_on">On</string>
+    <string name="demo_mode_off">Off</string>
+    <string name="demo_mode_failed">Demo Mode couldn\'t start. Close other apps and try again.</string>
+    <string name="demo_preview_description">Demo Parol preview: %1$s, %2$d%% brightness, effect %3$s</string>
+    <string name="demo_preview_caption">Demo Mode · %1$s</string>
 </resources>

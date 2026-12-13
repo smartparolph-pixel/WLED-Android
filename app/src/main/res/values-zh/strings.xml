@@ -420,4 +420,12 @@
     <string name="home_wifi_direct_action">连接到新的 WiFi</string>
     <string name="provision_wifi_location_rationale">要列出附近的 WiFi 网络，Android 需要位置权限。Sinag 不会使用您的位置。</string>
     <string name="schedule_location_rationale">您的位置只会发送到您的灯笼，以便日出和日落时间准确。</string>
+    <string name="demo_mode">演示模式</string>
+    <string name="demo_mode_try">试用演示模式</string>
+    <string name="demo_mode_hint">还没有灯笼？试用模拟 Parol 来体验应用。</string>
+    <string name="demo_mode_on">开</string>
+    <string name="demo_mode_off">关</string>
+    <string name="demo_mode_failed">演示模式无法启动。请关闭其他应用后重试。</string>
+    <string name="demo_preview_description">演示 Parol 预览：%1$s，亮度 %2$d%%，效果 %3$s</string>
+    <string name="demo_preview_caption">演示模式 · %1$s</string>
 </resources>
