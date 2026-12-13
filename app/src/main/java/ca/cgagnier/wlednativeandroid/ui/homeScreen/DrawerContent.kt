@@ -187,7 +187,7 @@ private fun DrawerExternalLinks(uriHandler: UriHandler) {
             )
         },
         selected = false,
-        onClick = { uriHandler.openUriSafely("https://kno.wled.ge/") },
+        onClick = { uriHandler.openUriSafely(SUPPORT_URL) },
         modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
     )
     NavigationDrawerItem(
@@ -203,6 +203,9 @@ private fun DrawerExternalLinks(uriHandler: UriHandler) {
         modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
     )
 }
+
+/** Sinag help and support, the same page as the store listing's support URL. */
+const val SUPPORT_URL = "https://sinagtechlabs.com/support.html"
 
 /** Required by Google Play's User Data policy: the policy must be reachable from inside the app. */
 const val PRIVACY_POLICY_URL = "https://sinagtechlabs.com/privacy.html"
