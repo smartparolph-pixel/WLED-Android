@@ -426,6 +426,15 @@
     <string name="demo_mode_try">Essayer le mode démo</string>
     <string name="demo_mode_hint">Pas encore de lanterne ? Essayez un Parol simulé pour découvrir l\'app.</string>
     <string name="demo_mode_hint_with_lanterns">Pas de lanterne à proximité ? Essayez un Parol simulé.</string>
+
+    <!-- Can't see your Parol? -->
+    <string name="cant_see_parol_title">Vous ne voyez pas votre Parol ?</string>
+    <string name="cant_see_parol_intro">Un Parol n\'est pas lié à un seul téléphone. Tout téléphone avec Sinag peut l\'ajouter, sans le retirer d\'abord de l\'autre téléphone.</string>
+    <string name="cant_see_parol_same_wifi">Connectez-vous au même WiFi que le Parol. Les réseaux invités séparent souvent les téléphones et les lanternes.</string>
+    <string name="cant_see_parol_hotspot">Si le Parol a été configuré sur le point d\'accès d\'un autre téléphone, connectez-vous à ce point d\'accès.</string>
+    <string name="cant_see_parol_isolation">Certains routeurs empêchent les appareils de se voir (isolation AP ou client). Désactivez-la dans les réglages du routeur.</string>
+    <string name="cant_see_parol_share">Sur le téléphone qui a déjà le Parol, ouvrez-le et touchez Partager le Parol. Puis choisissez Scanner un QR code Parol dans le menu de cette app.</string>
+    <string name="cant_see_parol_bullet">• %1$s</string>
     <string name="demo_mode_on">Activé</string>
     <string name="demo_mode_off">Désactivé</string>
     <string name="demo_mode_failed">Le mode démo n\'a pas pu démarrer. Fermez d\'autres apps et réessayez.</string>

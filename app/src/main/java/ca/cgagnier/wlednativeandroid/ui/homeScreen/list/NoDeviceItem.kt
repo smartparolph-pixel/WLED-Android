@@ -68,6 +68,7 @@ fun NoDevicesItem(
                 Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                 Text(stringResource(R.string.add_a_device))
             }
+            CantSeeParolButton(modifier = Modifier.padding(top = 8.dp))
             DemoModeOffer(modifier = Modifier.padding(top = 24.dp))
 
             if (shouldShowHiddenDevices) {

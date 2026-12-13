@@ -221,6 +221,17 @@ fun DeviceList(
                         )
                     }
 
+                    // A Parol set up on another phone and missing here: what to check.
+                    item(key = "cant_see_parol") {
+                        CantSeeParolButton(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp)
+                                .padding(top = 16.dp)
+                                .animateItem(),
+                        )
+                    }
+
                     // Keep "Try Demo Mode" reachable once real lanterns fill the list (reviewers, demos in store).
                     // Only offered, never turned on by itself.
                     item(key = "demo_mode_offer") {
